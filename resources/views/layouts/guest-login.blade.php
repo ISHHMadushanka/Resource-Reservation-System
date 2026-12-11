@@ -23,7 +23,7 @@
     <footer class="login-footer">
         <div class="login-footer-accent" aria-hidden="true"></div>
         <p class="login-footer-brand">SLT Mobitel · Nebula Institute of Technology</p>
-        <p class="login-footer-meta">© {{ now()->year }} Resource Reservation System. All rights reserved.</p>
+        <p class="login-footer-meta">© {{ now()->year }} Resource Reservation System. All rights reserved. · UAT</p>
     </footer>
 
     @php
