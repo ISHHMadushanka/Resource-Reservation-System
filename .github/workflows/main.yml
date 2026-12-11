@@ -33,7 +33,7 @@ jobs:
         env:
           COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         with:
-          composer-options: "--prefer-source --no-progress"
+          composer-options: "--prefer-dist --no-progress"
 
       - name: Prepare environment file
         run: |
