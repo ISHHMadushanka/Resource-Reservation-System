@@ -7,7 +7,7 @@
         <span class="{{ $prefix }}-detail-label">Supporting documents</span>
         <span class="{{ $prefix }}-detail-value">
             @forelse($reservation->documents as $document)
-                <a href="{{ $document->downloadUrl() }}" target="_blank" rel="noopener" class="d-block text-decoration-none"><i class="ti ti-file-text me-1"></i>{{ $document->original_name }} <span class="text-muted small">({{ $document->sizeLabel() }})</span></a>
+                <a href="{{ $document->downloadUrl() }}" target="_blank" rel="noopener" class="d-block text-decoration-none text-truncate" title="{{ $document->original_name }}"><i class="ti ti-file-text me-1"></i>{{ $document->original_name }} <span class="text-muted small">({{ $document->sizeLabel() }})</span></a>
             @empty
                 —
             @endforelse

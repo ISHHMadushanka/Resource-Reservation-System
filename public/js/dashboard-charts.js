@@ -6,12 +6,14 @@
     try { payload = JSON.parse(node.textContent || '{}'); } catch (e) { return; }
 
     const tones = {
-        success: '#16a77a',
-        warning: '#d97706',
-        danger:  '#e53e3e',
-        info:    '#0284c7',
-        primary: '#1769c2',
-        neutral: '#94a3b8',
+        success:   '#16a77a',
+        warning:   '#d97706',
+        danger:    '#e53e3e',
+        info:      '#0284c7',
+        primary:   '#1769c2',
+        neutral:   '#94a3b8',
+        expired:   '#f97316',
+        cancelled: '#64748b',
     };
 
     /* ── Area chart — total reservations per day ──────────── */

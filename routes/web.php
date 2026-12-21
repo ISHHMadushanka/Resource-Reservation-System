@@ -273,11 +273,11 @@ Route::middleware(['auth', 'active'])->group(function () {
 
 // Public student hostel request form. The token comes from the share link that
 // hostel managers send to students, so no login is required.
-Route::get('/hostel-request', fn () => response()->view('hostel.student-link-invalid', [], 404))->middleware('throttle:60,1');
+Route::get('/hostel-request', fn () => response()->view('hostel.student-link-invalid', [], 404))->middleware('throttle:hostel-student-form-view');
 Route::prefix('hostel-request/{token}')->where(['token' => '[^/]{1,200}'])->controller(HostelStudentRequestController::class)->group(function () {
-    Route::get('/', 'form')->middleware('throttle:60,1')->name('hostel.student-form');
-    Route::post('/', 'submit')->middleware('throttle:6,1')->name('hostel.student-form.submit');
-    Route::get('/submitted', 'done')->middleware('throttle:60,1')->name('hostel.student-form.done');
+    Route::get('/', 'form')->middleware('throttle:hostel-student-form-view')->name('hostel.student-form');
+    Route::post('/', 'submit')->middleware('throttle:hostel-student-form-submit')->name('hostel.student-form.submit');
+    Route::get('/submitted', 'done')->middleware('throttle:hostel-student-form-view')->name('hostel.student-form.done');
 });
 
 // Password setup links carry a signed reset token. Keep these accessible when

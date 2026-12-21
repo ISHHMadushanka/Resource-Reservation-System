@@ -9,8 +9,11 @@ use App\Observers\ReservationStatusObserver;
 use App\Policies\CanteenReservationPolicy;
 use App\Policies\ReservationPolicy;
 use App\Services\NotificationPresenter;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -33,6 +36,13 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
 
         Paginator::useBootstrapFive();
+
+        RateLimiter::for('hostel-student-form-view', function (Request $request) {
+            return Limit::perMinute($this->app->isLocal() ? 300 : 60)->by($request->ip());
+        });
+        RateLimiter::for('hostel-student-form-submit', function (Request $request) {
+            return Limit::perMinute($this->app->isLocal() ? 120 : 20)->by($request->ip());
+        });
 
         Gate::policy(CanteenReservation::class, CanteenReservationPolicy::class);
         Gate::policy(Reservation::class, ReservationPolicy::class);

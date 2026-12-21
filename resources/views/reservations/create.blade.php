@@ -11,7 +11,7 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/create-user.css') }}?v=15">
 <link rel="stylesheet" href="{{ asset('css/reservation-create.css') }}?v=10">
-<link rel="stylesheet" href="{{ asset('css/special-approval.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/special-approval.css') }}?v=3">
 @endpush
 
 @section('content')
@@ -212,5 +212,5 @@ window.RVCreate = {
     sync();
 })();
 </script>
-<script src="{{ asset('js/special-approval.js') }}?v=2"></script>
+<script src="{{ asset('js/special-approval.js') }}?v=3"></script>
 @endpush

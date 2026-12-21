@@ -381,11 +381,13 @@
     background: #1769c2;
     flex-shrink: 0;
 }
-.rd-legend__dot.tone-success  { background: #16a77a; }
-.rd-legend__dot.tone-warning  { background: #d97706; }
-.rd-legend__dot.tone-danger   { background: #e53e3e; }
-.rd-legend__dot.tone-info     { background: #0284c7; }
-.rd-legend__dot.tone-neutral  { background: #94a3b8; }
+.rd-legend__dot.tone-success   { background: #16a77a; }
+.rd-legend__dot.tone-warning   { background: #d97706; }
+.rd-legend__dot.tone-danger    { background: #e53e3e; }
+.rd-legend__dot.tone-info      { background: #0284c7; }
+.rd-legend__dot.tone-neutral   { background: #94a3b8; }
+.rd-legend__dot.tone-expired   { background: #f97316; }
+.rd-legend__dot.tone-cancelled { background: #64748b; }
 
 .rd-legend__label {
     flex: 1 1 auto;

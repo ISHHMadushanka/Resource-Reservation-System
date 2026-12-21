@@ -44,7 +44,7 @@
                 </div>
                 <div class="col-12 col-md-5">
                     <label for="student_id" class="form-label">Student ID <span class="text-danger">*</span></label>
-                    <input type="text" id="student_id" name="student_id" class="{{ $field('student_id') }}" value="{{ old('student_id') }}" maxlength="50" autocomplete="off" placeholder="e.g. NB/IT/2026/045" required>
+                    <input type="text" id="student_id" name="student_id" class="{{ $field('student_id') }}" value="{{ old('student_id') }}" maxlength="50" autocomplete="off" placeholder="e.g. NB/IT/2026/045" pattern="[A-Za-z0-9]+([/\-_. ]+[A-Za-z0-9]+)*" minlength="3" title="Enter a valid student ID. A dash on its own is not allowed." required>
                     @error('student_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="col-12 col-md-6">
@@ -54,7 +54,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
-                    <input type="tel" id="phone" name="phone" class="{{ $field('phone') }}" value="{{ old('phone') }}" maxlength="20" autocomplete="tel" placeholder="e.g. 077 123 4567" required>
+                    <input type="tel" id="phone" name="phone" class="{{ $field('phone') }}" value="{{ old('phone') }}" maxlength="16" inputmode="tel" autocomplete="tel" placeholder="e.g. 077 123 4567" pattern="[+\d][\d\s\-()]*" title="Sri Lankan number, digits only. Example: 077 123 4567" required>
                     <p class="pub-hint">The decision SMS will be sent to this number.</p>
                     @error('phone')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                 </div>
@@ -93,7 +93,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <label for="emergency_contact_phone" class="form-label">Contact phone number <span class="text-danger">*</span></label>
-                    <input type="tel" id="emergency_contact_phone" name="emergency_contact_phone" class="{{ $field('emergency_contact_phone') }}" value="{{ old('emergency_contact_phone') }}" maxlength="20" placeholder="e.g. 071 765 4321" required>
+                    <input type="tel" id="emergency_contact_phone" name="emergency_contact_phone" class="{{ $field('emergency_contact_phone') }}" value="{{ old('emergency_contact_phone') }}" maxlength="16" inputmode="tel" placeholder="e.g. 071 765 4321" pattern="[+\d][\d\s\-()]*" title="Sri Lankan number, digits only. Example: 071 765 4321" required>
                     @error('emergency_contact_phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
             </div>
@@ -108,5 +108,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/hostel-student-form.js') }}?v=1"></script>
+<script src="{{ asset('js/hostel-student-form.js') }}?v=2"></script>
 @endpush
