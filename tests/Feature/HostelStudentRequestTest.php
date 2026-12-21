@@ -133,6 +133,46 @@ class HostelStudentRequestTest extends TestCase
         $this->assertSame(0, HostelStudentRequest::query()->count());
     }
 
+    public function test_student_form_rejects_invalid_name_id_phone_and_short_stay(): void
+    {
+        $link = $this->link();
+        $url = route('hostel.student-form', $link->token);
+        $submit = route('hostel.student-form.submit', $link->token);
+
+        $this->from($url)->post($submit, $this->payload([
+            'student_name' => 'Kasun123',
+            'emergency_contact_name' => 'Father 01',
+            'student_id' => '-',
+            'home_town' => 'Kandy 7',
+            'phone' => '077abc4567',
+            'emergency_contact_phone' => '071765',
+        ]))->assertSessionHasErrors([
+            'student_name',
+            'emergency_contact_name',
+            'student_id',
+            'home_town',
+            'phone',
+            'emergency_contact_phone',
+        ]);
+
+        $sameDay = now()->addDays(3)->toDateString();
+        $this->from($url)->post($submit, $this->payload([
+            'check_in_date' => $sameDay,
+            'check_in_time' => '11:00',
+            'check_out_date' => $sameDay,
+            'check_out_time' => '11:02',
+        ]))->assertSessionHasErrors('check_out_time');
+
+        $this->from($url)->post($submit, $this->payload([
+            'phone' => '+94 77 123 4567',
+            'emergency_contact_phone' => '94717654321',
+            'check_in_date' => $sameDay,
+            'check_in_time' => '11:00',
+            'check_out_date' => $sameDay,
+            'check_out_time' => '12:00',
+        ]))->assertRedirect(route('hostel.student-form.done', $link->token));
+    }
+
     public function test_link_with_extra_characters_pasted_after_it_still_opens_the_form(): void
     {
         $link = $this->link();
