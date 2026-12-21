@@ -34,7 +34,7 @@
                 @foreach($existingDocuments as $document)
                     <li>
                         <i class="ti ti-file-text" aria-hidden="true"></i>
-                        <a href="{{ $document->downloadUrl() }}" target="_blank" rel="noopener">{{ $document->original_name }}</a>
+                        <a class="rv-doc-name" href="{{ $document->downloadUrl() }}" target="_blank" rel="noopener" title="{{ $document->original_name }}">{{ $document->original_name }}</a>
                         <span class="text-muted">{{ $document->sizeLabel() }}</span>
                     </li>
                 @endforeach

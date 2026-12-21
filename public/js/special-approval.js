@@ -39,6 +39,7 @@
                     : files.length === 1
                         ? files[0].name
                         : `${files.length} files chosen`;
+                fileName.title = files.length === 1 ? files[0].name : '';
             }
             if (!picked) return;
             picked.hidden = !files.length;
@@ -46,7 +47,9 @@
                 const item = document.createElement('li');
                 item.innerHTML = '<i class="ti ti-paperclip" aria-hidden="true"></i>';
                 const name = document.createElement('span');
+                name.className = 'rv-doc-name';
                 name.textContent = file.name;
+                name.title = file.name;
                 const size = document.createElement('span');
                 size.className = 'text-muted';
                 size.textContent = sizeLabel(file.size);
