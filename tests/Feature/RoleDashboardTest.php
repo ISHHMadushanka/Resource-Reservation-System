@@ -223,6 +223,25 @@ class RoleDashboardTest extends TestCase
 
         $this->assertCount(1, $approved);
         $this->assertSame(2, $approved->first()['value']);
+        $this->assertSame('success', $approved->first()['tone']);
+    }
+
+    public function test_canteen_status_chart_uses_distinct_tones_for_inactive_orders(): void
+    {
+        $user = User::factory()->role('canteen')->create();
+
+        CanteenReservation::factory()->create(['status' => CanteenReservationStatus::EXPIRED->value]);
+        CanteenReservation::factory()->create(['status' => CanteenReservationStatus::REJECTED->value]);
+        CanteenReservation::factory()->create(['status' => CanteenReservationStatus::CANCELLED->value]);
+
+        $response = $this->actingAs($user)->get(route('dashboard'))->assertOk();
+
+        preg_match('/id="rd-dash-data"[^>]*>(.*?)<\/script>/s', $response->getContent(), $matches);
+        $breakdown = collect(json_decode($matches[1] ?? '[]', true)['breakdown'] ?? []);
+
+        $this->assertSame('expired', $breakdown->firstWhere('label', 'Expired')['tone']);
+        $this->assertSame('danger', $breakdown->firstWhere('label', 'Rejected')['tone']);
+        $this->assertSame('cancelled', $breakdown->firstWhere('label', 'Cancelled')['tone']);
     }
 
     public function test_admin_dashboard_links_to_daily_operations(): void

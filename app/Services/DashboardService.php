@@ -710,9 +710,9 @@ class DashboardService
             ReservationStatus::COMPLETED->value => 'primary',
             ReservationStatus::CHANGES_REQUESTED->value => 'warning',
             ReservationStatus::REJECTED->value => 'danger',
-            ReservationStatus::CANCELLED->value => 'danger',
+            ReservationStatus::CANCELLED->value => 'cancelled',
             ReservationStatus::DRAFT->value => 'neutral',
-            ReservationStatus::EXPIRED->value => 'neutral',
+            ReservationStatus::EXPIRED->value => 'expired',
         ];
 
         $items = [];
@@ -779,9 +779,13 @@ class DashboardService
             $enum = CanteenReservationStatus::tryFrom((string) $status);
             $label = $enum?->label() ?? ucfirst(str_replace('_', ' ', (string) $status));
             $tone = match ($status) {
-                CanteenReservationStatus::APPROVED->value, CanteenReservationStatus::CONFIRMED->value, CanteenReservationStatus::COMPLETED->value => 'success',
+                CanteenReservationStatus::APPROVED->value, CanteenReservationStatus::CONFIRMED->value => 'success',
                 CanteenReservationStatus::PENDING->value => 'warning',
-                default => 'danger',
+                CanteenReservationStatus::COMPLETED->value => 'primary',
+                CanteenReservationStatus::REJECTED->value => 'danger',
+                CanteenReservationStatus::EXPIRED->value => 'expired',
+                CanteenReservationStatus::CANCELLED->value => 'cancelled',
+                default => 'neutral',
             };
 
             if (! isset($grouped[$label])) {
